@@ -1,0 +1,21 @@
+Tower of Hanoi 3D Game
+Final Assignment
+
+Introduction
+This project is a classic Tower of Hanoi game with 3D style. It is built with HTML, CSS and JavaScript.
+
+Game Rules
+1. Only the top disk on each peg can be moved.
+2. A larger disk cannot be placed on a smaller disk.
+3. Move all disks from the first peg to the last peg to win the game.
+
+Operation Guide
+1. Input number of disks between 3 and 8.
+2. Click a top disk and then click another peg to move it.
+3. Click Reset to restart the game.
+4. Click Auto Solve to run the automatic solution.
+
+Technology Stack
+HTML: Page structure
+CSS: Layout, 3D effect and animation
+JavaScript: Game logic, event control and recursive algorithm

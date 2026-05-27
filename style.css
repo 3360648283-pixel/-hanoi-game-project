@@ -1,0 +1,122 @@
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    background: linear-gradient(skyblue, lavender);
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-container {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+button {
+    padding: 8px 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    background: #4CAF50;
+    color: white;
+    font-weight: bold;
+}
+
+button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+.game-board {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    perspective: 800px;
+    margin-top: 40px;
+}
+
+.peg {
+    width: 200px;
+    height: 250px;
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    transform-style: preserve-3d;
+}
+
+.peg::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(#8B4513, #5D3A1A);
+    border-radius: 4px;
+}
+
+.peg::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    width: 15px;
+    height: 220px;
+    background: linear-gradient(#A0522D, #654321);
+    border-radius: 8px;
+}
+
+.disk {
+    height: 25px;
+    border-radius: 12px;
+    position: relative;
+    z-index: 10;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    transform: translateZ(10px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.warning {
+    color: red;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.warning.show {
+    opacity: 1;
+    animation: shakeWarning 0.5s;
+}
+
+@keyframes shakeWarning {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+@keyframes diskFloat {
+    0% { transform: translateZ(10px) translateY(0); }
+    50% { transform: translateZ(30px) translateY(-5px); }
+    100% { transform: translateZ(10px) translateY(0); }
+}
+
+.disk.auto-move {
+    animation: diskFloat 0.5s ease-in-out;
+}

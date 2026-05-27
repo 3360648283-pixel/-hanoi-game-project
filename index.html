@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower of Hanoi 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>Tower of Hanoi · 3D</h1>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="diskCount">Disks (3-8):</label>
+                <input type="number" id="diskCount" min="3" max="8" value="5">
+            </div>
+            <div class="control-group">
+                <span>Moves: <span id="moveCounter">0</span></span>
+            </div>
+            <button id="resetBtn">Reset</button>
+            <button id="autoSolveBtn">Auto Solve</button>
+        </div>
+
+        <div id="warning" class="warning"></div>
+        <div class="game-board">
+            <div class="peg" id="pegA" data-index="0"></div>
+            <div class="peg" id="pegB" data-index="1"></div>
+            <div class="peg" id="pegC" data-index="2"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
